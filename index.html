@@ -12,7 +12,7 @@
 <title>SUBITA INFRATECH</title>
 
 <!-- SEO DESCRIPTION -->
-<meta name="description" content="SUBITA INFRATECH is a construction and infrastructure company based in Fazilnagar, Kushinagar, Uttar Pradesh, providing residential, commercial, civil and infrastructure construction services. We are committed to quality, transparency and timely project execution.">
+<meta name="description" content="Construction company in Fazilnagar, Kushinagar, UP: residential, commercial, civil and infrastructure work with quality, transparency and on-time delivery.">
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="googlebot" content="index, follow, max-image-preview:large">
@@ -50,7 +50,6 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "SUBITA INFRATECH",
-  "alternateName": "SUBITA INFRATECH",
   "url": "https://subitainfratech.co.in/"
 }
 </script>
@@ -62,7 +61,6 @@
   "@type": "ConstructionBusiness",
   "@id": "https://subitainfratech.co.in/#business",
   "name": "SUBITA INFRATECH",
-  "alternateName": "SUBITA INFRATECH",
   "url": "https://subitainfratech.co.in/",
   "logo": "https://subitainfratech.co.in/logo.png",
   "image": "https://subitainfratech.co.in/logo.png",
@@ -72,11 +70,13 @@
   "priceRange": "₹₹",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Turkpatti Road, Fazilnagar, Kushinagar",
+    "streetAddress": "Turkpatti Road",
+    "addressLocality": "Fazilnagar",
     "addressRegion": "Uttar Pradesh",
     "postalCode": "274401",
     "addressCountry": "IN"
   },
+  "areaServed": {"@type": "AdministrativeArea", "name": "Kushinagar, Uttar Pradesh"},
   "sameAs": [
     "https://www.facebook.com/subitainfratech/",
     "https://www.instagram.com/subitainfratech/",
@@ -88,13 +88,12 @@
 <!-- FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- FONT AWESOME -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<!-- THREE.JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- THREE.JS is loaded lazily from the main script after page load (faster first paint) -->
 
 <style>
 
@@ -197,8 +196,8 @@ button{
   position:fixed;
   inset:0;
 
-  width:100vw;
-  height:100vh;
+  width:100%;
+  height:100%;
 
   display:block;
 
@@ -2401,7 +2400,34 @@ footer{
         font-size: 21px;
     }
 }
+
+/* ===== ACCESSIBILITY ===== */
+.sr-only{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
 </style>
+
+<!-- If JavaScript is off, show content that is normally revealed on scroll -->
+<noscript>
+<style>
+.reveal-3d{opacity:1 !important;transform:none !important;}
+</style>
+</noscript>
 </head>
 
 
@@ -2448,7 +2474,7 @@ footer{
       class="menu-toggle"
       id="menuToggle"
       type="button"
-      aria-label="Menu खोलें"
+      aria-label="Open menu"
       aria-expanded="false">
 
       <i class="fa-solid fa-ellipsis-vertical"></i>
@@ -2490,7 +2516,10 @@ footer{
           <a
             href="#"
             class="more-btn"
-            id="moreBtn">
+            id="moreBtn"
+            role="button"
+            aria-haspopup="true"
+            aria-expanded="false">
 
             <i class="fa-solid fa-layer-group"></i>
 
@@ -2508,7 +2537,7 @@ footer{
 
             <a href="#project-gallery">
               <i class="fa-solid fa-images"></i>
-              Project Gallary
+              Project Gallery
             </a>
 
             <a href="#process">
@@ -2569,10 +2598,7 @@ footer{
           
           
       <h1>
-        Strong Construction,
-      </h1>
-          
-      <h1>
+        Strong Construction,<br>
         <span>A Trusted Identity</span>
       </h1>
 
@@ -2588,7 +2614,7 @@ footer{
           class="btn primary"
           href="#contact">
 
-          Discuss For Projects
+          Discuss Your Project
 
           <i class="fa-solid fa-arrow-right"></i>
 
@@ -2656,8 +2682,7 @@ footer{
           margin:0;
         ">
 
-        We Provide professional construction solutions For Residential, Commercial, Civil And Infrastructure
-        projects
+        We provide professional construction solutions for residential, commercial, civil and infrastructure projects.
 
       </p>
 
@@ -2685,19 +2710,18 @@ footer{
     <div class="trust-item">
       <i class="fa-solid fa-clock"></i>
       <strong>Timely Delivery</strong>
-      <span>Value Of Time</span>
+      <span>We Value Your Time</span>
     </div>
 
     <div class="trust-item">
       <i class="fa-solid fa-user-gear"></i>
       <strong>Experienced Team</strong>
-      <span>professionals</span>
+      <span>Skilled Professionals</span>
     </div>
 
     <div class="trust-item">
       <i class="fa-solid fa-building"></i>
-      <strong>Quality Construction
-      </strong>
+      <strong>Quality Construction</strong>
       <span>Strong and Durable Work</span>
     </div>
 
@@ -3127,6 +3151,8 @@ footer{
       alt="SUBITA INFRATECH Construction Project"
       class="gallery-cover"
       id="galleryCoverImage"
+      loading="lazy"
+      decoding="async"
     >
 
     <div class="gallery-cover-overlay"></div>
@@ -3139,10 +3165,10 @@ footer{
 
       <h2>Our Project Gallery</h2>
 
-      <h3>Xplore Our Construction Projects</h3>
+      <h3>Explore Our Construction Projects</h3>
 
       <p>
-        Explore photos of our completed construction projects and see the quality of our work
+        Browse photos of our completed projects and see the quality of our work.
       </p>
 
       <button
@@ -3163,12 +3189,12 @@ footer{
 
 <!-- ALL PHOTOS MODAL -->
 
-<div class="gallery-modal-v2" id="galleryModalV2">
+<div class="gallery-modal-v2" id="galleryModalV2" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
 
   <div class="gallery-modal-header">
 
     <div>
-      <h2>Our Project Gallery</h2>
+      <h2 id="galleryModalTitle">Our Project Gallery</h2>
       <p id="galleryTotalCount">Our Construction Projects</p>
     </div>
 
@@ -3190,7 +3216,7 @@ footer{
 
 <!-- FULL IMAGE VIEWER -->
 
-<div class="gallery-viewer-v2" id="galleryViewerV2">
+<div class="gallery-viewer-v2" id="galleryViewerV2" role="dialog" aria-modal="true" aria-label="Photo viewer">
 
   <button
     type="button"
@@ -3211,7 +3237,7 @@ footer{
   </button>
 
   <img
-    src=""
+    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
     alt="Construction Project Photo"
     id="galleryViewerImage"
   >
@@ -3231,8 +3257,6 @@ footer{
 
 </div>
 
-</section>
-      
 <!-- =========================================================
      TEAM / LEADERSHIP 
 ========================================================= -->
@@ -3264,8 +3288,9 @@ footer{
         <div class="avatar">
           <img
             src="ankit.webp"
-            alt="Er.Ankit Singh - Founder"
-            loading="lazy">
+            alt="Er. Ankit Singh - Founder"
+            loading="lazy"
+            decoding="async">
         </div>
 
         <div class="owner-info">
@@ -3286,15 +3311,16 @@ footer{
         <div class="avatar">
           <img
             src="nitin.webp"
-            alt="Nitin Singh - Founder"
-            loading="lazy">
+            alt="Nitin Singh"
+            loading="lazy"
+            decoding="async">
         </div>
 
         <div class="owner-info">
 
           <h3>NITIN SINGH</h3>
 
-          <p>      </p>
+          <!-- TODO: add Nitin Singh's designation here, e.g. <p>(Director)</p> -->
 
         </div>
 
@@ -3432,23 +3458,28 @@ footer{
     <form id="inquiryForm">
 
         <div class="inquiry-group">
-            <input type="text" id="inqName"
+            <label class="sr-only" for="inqName">Your Name</label>
+            <input type="text" id="inqName" name="name" autocomplete="name"
             placeholder="Your Name *" required>
         </div>
 
         <div class="inquiry-group">
-            <input type="tel" id="inqPhone"
+            <label class="sr-only" for="inqPhone">Mobile Number</label>
+            <input type="tel" id="inqPhone" name="phone" autocomplete="tel" inputmode="tel"
             placeholder="Mobile Number *"
-            pattern="[0-9+\s()-]{8,15}" required>
+            pattern="[0-9+ \-]{10,15}"
+            title="Enter a valid mobile number (10 to 15 digits)" required>
         </div>
 
         <div class="inquiry-group">
-            <input type="email" id="inqEmail"
-            placeholder="Email Address *" required>
+            <label class="sr-only" for="inqEmail">Email Address</label>
+            <input type="email" id="inqEmail" name="email" autocomplete="email"
+            placeholder="Email Address (optional)">
         </div>
 
         <div class="inquiry-group">
-            <select id="inqService" required>
+            <label class="sr-only" for="inqService">Service</label>
+            <select id="inqService" name="service" required>
                 <option value="">Select a Service *</option>
                 <option>Residential Construction</option>
                 <option>Commercial Construction</option>
@@ -3460,7 +3491,8 @@ footer{
         </div>
 
         <div class="inquiry-group">
-            <textarea id="inqMessage"
+            <label class="sr-only" for="inqMessage">Project Details</label>
+            <textarea id="inqMessage" name="message"
             placeholder="Enter Your Project Details *"
             rows="4" required></textarea>
         </div>
@@ -3469,14 +3501,14 @@ footer{
 
             <button type="button"
             class="inquiry-whatsapp"
-            onclick="sendInquiryWhatsApp()">
+            id="inqWhatsApp">
                 <i class="fa-brands fa-whatsapp"></i>
                 SEND WHATSAPP
             </button>
 
             <button type="button"
             class="inquiry-gmail"
-            onclick="sendInquiryEmail()">
+            id="inqGmail">
                 <i class="fa-solid fa-envelope"></i>
                 SEND GMAIL
             </button>
@@ -3597,7 +3629,7 @@ footer{
           </a>
 
           <a href="mailto:subitainfratech@gmail.com">
-            Email-subitainfratech@gmail.com
+            subitainfratech@gmail.com
           </a>
 
           <a
@@ -3639,7 +3671,7 @@ footer{
     class="top"
     id="top"
     type="button"
-    aria-label="ऊपर जाएं">
+    aria-label="Back to top">
 
     <i class="fa-solid fa-arrow-up"></i>
 
@@ -3651,7 +3683,7 @@ footer{
     target="_blank"
     rel="noopener noreferrer"
     href="https://wa.me/918948517532?text=Namaste%20SUBITA%20INFRATECH%2C%20mujhe%20construction%20project%20ke%20baare%20mein%20jaankari%20chahiye."
-    aria-label="WhatsApp पर संपर्क करें">
+    aria-label="Chat on WhatsApp">
 
     <i class="fa-brands fa-whatsapp"></i>
 
@@ -3724,7 +3756,7 @@ function start3D(){
           !isMobile,
 
         powerPreference:
-          "high-performance"
+          "default"
 
       });
 
@@ -4621,27 +4653,29 @@ function start3D(){
   ======================================================= */
 
   let running=true;
-
+  let rafId=0;
+  let lastFrame=performance.now();
 
   function animate(){
 
     if(!running)
       return;
 
+    rafId = requestAnimationFrame(animate);
 
-    requestAnimationFrame(
-      animate
-    );
+    const now = performance.now();
 
+    /* dt = 1 at 60fps, so speed is the same on 60Hz and 120Hz screens */
+    const dt = Math.min((now-lastFrame)/16.667, 3);
+    lastFrame = now;
 
-    const time =
-      performance.now()*.001;
+    const time = now*.001;
 
 
     /* Globe */
 
     globe.rotation.y +=
-      isMobile ? .0018 : .0026;
+      (isMobile ? .0018 : .0026) * dt;
 
 
     globe.rotation.x =
@@ -4650,9 +4684,9 @@ function start3D(){
 
     /* Rings */
 
-    orbit1.rotation.z+=.0015;
-    orbit2.rotation.z-=.0012;
-    orbit3.rotation.y+=.001;
+    orbit1.rotation.z+=.0015*dt;
+    orbit2.rotation.z-=.0012*dt;
+    orbit3.rotation.y+=.001*dt;
 
 
     /* Buildings */
@@ -4673,13 +4707,13 @@ function start3D(){
 
     /* Particles */
 
-    particles.rotation.y+=.00025;
+    particles.rotation.y+=.00025*dt;
 
     particles.rotation.x =
       Math.sin(time*.08)*.02;
 
 
-    goldParticles.rotation.y-=.00018;
+    goldParticles.rotation.y-=.00018*dt;
 
 
     /* Camera */
@@ -4776,16 +4810,13 @@ function start3D(){
       if(document.hidden){
 
         running=false;
+        cancelAnimationFrame(rafId);
 
-      }else{
+      }else if(!running){
 
-        if(!running){
-
-          running=true;
-
-          animate();
-
-        }
+        running=true;
+        lastFrame=performance.now();
+        animate();
 
       }
 
@@ -4799,17 +4830,7 @@ function start3D(){
    START 3D SAFELY
 ========================================================= */
 
-try{
-
-  start3D();
-
-}catch(error){
-
-  console.warn(
-    "3D animation error:",
-    error
-  );
-
+function hide3D(){
 
   if(canvas){
 
@@ -4818,6 +4839,87 @@ try{
   }
 
 }
+
+
+function safeStart3D(){
+
+  try{
+
+    start3D();
+
+  }catch(error){
+
+    console.warn(
+      "3D animation error:",
+      error
+    );
+
+    hide3D();
+
+  }
+
+}
+
+
+function loadThreeAndStart(){
+
+  const saveData =
+    navigator.connection &&
+    navigator.connection.saveData;
+
+  if(reduceMotion || saveData){
+
+    hide3D();
+    return;
+
+  }
+
+  if(typeof THREE !== "undefined"){
+
+    safeStart3D();
+    return;
+
+  }
+
+  const script =
+    document.createElement("script");
+
+  script.src =
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+
+  script.async = true;
+  script.onload = safeStart3D;
+  script.onerror = hide3D;
+
+  document.head.appendChild(script);
+
+}
+
+
+/* Load the 3D background only after the page is ready and the browser is idle */
+
+window.addEventListener(
+  "load",
+  function(){
+
+    if("requestIdleCallback" in window){
+
+      requestIdleCallback(
+        loadThreeAndStart,
+        { timeout:2500 }
+      );
+
+    }else{
+
+      setTimeout(
+        loadThreeAndStart,
+        500
+      );
+
+    }
+
+  }
+);
 
 
 /* =========================================================
@@ -5027,6 +5129,25 @@ const moreBtn =
   );
 
 
+function closeMore(){
+
+  if(!more)
+    return;
+
+  more.classList.remove("open");
+
+  if(moreBtn){
+
+    moreBtn.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+  }
+
+}
+
+
 function closeMenu(){
 
   if(!mobileNav)
@@ -5048,6 +5169,11 @@ function closeMenu(){
     menuToggle.setAttribute(
       "aria-expanded",
       "false"
+    );
+
+    menuToggle.setAttribute(
+      "aria-label",
+      "Open menu"
     );
 
 
@@ -5088,6 +5214,11 @@ if(
         String(open)
       );
 
+      menuToggle.setAttribute(
+        "aria-label",
+        open ? "Close menu" : "Open menu"
+      );
+
 
       menuToggle.innerHTML =
         open
@@ -5117,8 +5248,12 @@ if(
       e.stopPropagation();
 
 
-      more.classList.toggle(
-        "open"
+      const moreOpen =
+        more.classList.toggle("open");
+
+      moreBtn.setAttribute(
+        "aria-expanded",
+        String(moreOpen)
       );
 
     }
@@ -5142,13 +5277,7 @@ document
         "click",
         function(){
 
-          if(more){
-
-            more.classList.remove(
-              "open"
-            );
-
-          }
+          closeMore();
 
 
           closeMenu();
@@ -5175,15 +5304,28 @@ document.addEventListener(
       !menuToggle.contains(e.target)
     ){
 
-      if(more){
-
-        more.classList.remove(
-          "open"
-        );
-
-      }
+      closeMore();
 
 
+      closeMenu();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   ESCAPE KEY CLOSES MENU
+========================================================= */
+
+document.addEventListener(
+  "keydown",
+  function(e){
+
+    if(e.key === "Escape"){
+
+      closeMore();
       closeMenu();
 
     }
@@ -5289,27 +5431,42 @@ function getInquiryData() {
     };
 }
 
+function buildInquiryText(d, withTitle) {
+
+    const lines = [];
+
+    if (withTitle) {
+        lines.push("SUBITA INFRATECH - New Inquiry", "");
+    }
+
+    lines.push("Name: " + d.name);
+    lines.push("Mobile: " + d.phone);
+
+    if (d.email) {
+        lines.push("Email: " + d.email);
+    }
+
+    lines.push("Service: " + d.service);
+    lines.push("", "Project Details:", d.message);
+
+    return lines.join("\n");
+}
+
 function sendInquiryWhatsApp() {
 
     const d = getInquiryData();
     if (!d) return;
 
-    const message =
-`SUBITA INFRATECH - New Inquiry
-
-Name: ${d.name}
-Mobile: ${d.phone}
-Email: ${d.email}
-Service: ${d.service}
-
-Project Details:
-${d.message}`;
-
-    window.open(
+    const url =
         "https://wa.me/918948517532?text=" +
-        encodeURIComponent(message),
-        "_blank"
-    );
+        encodeURIComponent(buildInquiryText(d, true));
+
+    const win = window.open(url, "_blank", "noopener");
+
+    // Popup blocked? Open in the same tab instead.
+    if (!win) {
+        window.location.href = url;
+    }
 }
 
 function sendInquiryEmail() {
@@ -5319,22 +5476,17 @@ function sendInquiryEmail() {
 
     const subject = "New Project Inquiry - SUBITA INFRATECH";
 
-    const body =
-`Name: ${d.name}
-Mobile: ${d.phone}
-Email: ${d.email}
-Service: ${d.service}
-
-Project Details:
-${d.message}`;
-
-    const mailto =
+    window.location.href =
         "mailto:subitainfratech@gmail.com" +
         "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
-
-    window.location.href = mailto;
+        "&body=" + encodeURIComponent(buildInquiryText(d, false));
 }
+
+document.getElementById("inqWhatsApp")
+    ?.addEventListener("click", sendInquiryWhatsApp);
+
+document.getElementById("inqGmail")
+    ?.addEventListener("click", sendInquiryEmail);
 
 
 /* =========================================
@@ -5369,10 +5521,9 @@ ${d.message}`;
   let isChecking = false;
   let isLoaded = false;
 
-  // सिंगल .jpg चेक करने का सुपर-फास्ट फंक्शन
-  function checkJpgExists(photoNumber) {
+  // Quick image fallback check (used only if the HEAD request itself fails)
+  function probeImage(src, photoNumber) {
     return new Promise(resolve => {
-      const src = `project${photoNumber}.jpg`;
       const img = new Image();
       img.onload = () => resolve({ src: src, number: photoNumber });
       img.onerror = () => resolve(null);
@@ -5380,41 +5531,58 @@ ${d.message}`;
     });
   }
 
-  // वेबसाइट खुलते ही बैकग्राउंड में 20-20 के बैच में फोटो स्कैन और रेंडर करने का फंक्शन
+  // Checks whether projectN.jpg exists WITHOUT downloading the whole photo
+  // (a HEAD request only asks the server, so no big image data is transferred).
+  async function checkJpgExists(photoNumber) {
+    const src = `project${photoNumber}.jpg`;
+
+    try {
+      const res = await fetch(src, { method: "HEAD" });
+      if (!res.ok) return null;
+
+      const type = res.headers.get("content-type") || "";
+      if (type && !type.startsWith("image/")) return null;
+
+      return { src: src, number: photoNumber };
+    } catch (error) {
+      return probeImage(src, photoNumber);
+    }
+  }
+
+  // Scans project1.jpg, project2.jpg ... in batches of 20 and adds them to the grid
   async function discoverAndStreamPhotos() {
     if (isChecking || isLoaded) return;
     isChecking = true;
 
-    grid.innerHTML = '<p style="color:white;text-align:center;grid-column:1/-1;">बैकग्राउंड में प्रोजेक्ट्स लोड हो रहे हैं...</p>';
+    grid.innerHTML = '<p style="color:white;text-align:center;grid-column:1/-1;">Loading projects...</p>';
 
-    const MAX_PHOTOS = 500; 
-    const BATCH_SIZE = 20;  // अब एक बार में 20-20 फोटो का बैच चेक होगा
+    const MAX_PHOTOS = 500;
+    const BATCH_SIZE = 20;
     let foundAny = false;
 
     for (let start = 1; start <= MAX_PHOTOS; start += BATCH_SIZE) {
-      let end = Math.min(start + BATCH_SIZE - 1, MAX_PHOTOS);
-      let promises = [];
+      const end = Math.min(start + BATCH_SIZE - 1, MAX_PHOTOS);
+      const promises = [];
 
       for (let i = start; i <= end; i++) {
         promises.push(checkJpgExists(i));
       }
 
       const results = await Promise.all(promises);
-      let validInBatch = results.filter(item => item !== null);
+      const validInBatch = results.filter(item => item !== null);
 
-      // 🛑 SMART BREAK: अगर इस बैच में एक भी फोटो नहीं मिली, तो लूप तुरंत बंद हो जाएगा
+      // Stop when a whole batch has no photo (so numbering must not have a gap of 20+)
       if (validInBatch.length === 0) {
-        break; 
+        break;
       }
 
       if (!foundAny) {
         foundAny = true;
-        grid.innerHTML = ""; // पहली फोटो मिलते ही लोडिंग टेक्स्ट हटा दें
+        grid.innerHTML = "";
       }
 
       validInBatch.sort((a, b) => a.number - b.number);
 
-      // DocumentFragment ताकि बैकग्राउंड में बिना किसी लैग के रेंडर हो सके
       const fragment = document.createDocumentFragment();
 
       validInBatch.forEach(photo => {
@@ -5430,6 +5598,7 @@ ${d.message}`;
         img.src = photo.src;
         img.alt = `SUBITA INFRATECH Project ${photo.number}`;
         img.loading = "lazy";
+        img.decoding = "async";
 
         const number = document.createElement("span");
         number.className = "gallery-photo-number";
@@ -5450,22 +5619,36 @@ ${d.message}`;
     }
 
     if (allPhotos.length === 0) {
-      grid.innerHTML = '<p style="color:white;text-align:center;grid-column:1/-1;">कोई प्रोजेक्ट फोटो नहीं मिली। कृपया project1.jpg अपलोड करें।</p>';
+      grid.innerHTML = '<p style="color:white;text-align:center;grid-column:1/-1;">Project photos are coming soon.</p>';
     }
 
     isChecking = false;
     isLoaded = true;
   }
 
-  // 🌐 वेबसाइट खुलते ही बैकग्राउंड प्रोसेस चालू हो जाएगा
-  window.addEventListener("DOMContentLoaded", () => {
-    discoverAndStreamPhotos();
-  });
+  // Start scanning only when the gallery section is close to the screen
+  // (or when the visitor taps the button), not at the very start of page load.
+  const gallerySection = document.getElementById("project-gallery");
 
-  // गैलरी बटन दबाते ही मॉडल तुरंत खुल जाएगा (क्योंकि फोटो पहले से बैकग्राउंड में लोड हैं)
+  if (gallerySection && "IntersectionObserver" in window) {
+    const galleryObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        discoverAndStreamPhotos();
+      }
+    }, { rootMargin: "600px 0px" });
+
+    galleryObserver.observe(gallerySection);
+  } else {
+    window.addEventListener("load", () => discoverAndStreamPhotos());
+  }
+
+  // Open the gallery modal
   openBtn.addEventListener("click", () => {
     modal.classList.add("active");
     document.body.style.overflow = "hidden";
+    discoverAndStreamPhotos();
+    closeBtn.focus();
   });
 
   // गैलरी बंद करना
@@ -5474,6 +5657,7 @@ ${d.message}`;
     if (!viewer.classList.contains("active")) {
       document.body.style.overflow = "";
     }
+    openBtn.focus();
   }
 
   closeBtn.addEventListener("click", closeGallery);
@@ -5484,6 +5668,7 @@ ${d.message}`;
     currentIndex = index;
     updateViewer();
     viewer.classList.add("active");
+    viewerClose.focus();
   }
 
   function updateViewer() {
@@ -5512,7 +5697,7 @@ ${d.message}`;
 
   function closeViewer() {
     viewer.classList.remove("active");
-    viewerImage.src = "";
+    viewerImage.src = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
     if (!modal.classList.contains("active")) {
       document.body.style.overflow = "";
     }
@@ -5562,4 +5747,4 @@ ${d.message}`;
 </script>
 
 </body>
-  </html>
+</html>
